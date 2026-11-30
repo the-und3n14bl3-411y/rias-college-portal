@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables (MongoDB URI, API keys, secrets)
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
+
+# Logs and OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
