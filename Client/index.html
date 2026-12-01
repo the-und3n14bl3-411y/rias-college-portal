@@ -7,6 +7,18 @@
     <link rel="stylesheet" href=".src/styles.css">
   </head>
   <body>
+     <main id="app">
+    <h2>Student Application Form</h2>
+    <form id="studentForm">
+      <input type="text" id="fullName" placeholder="Full Name" required><br><br>
+      <input type="text" id="admissionNumber" placeholder="Admission No (e.g. RIAS/2026/001)" required><br><br>
+      <input type="email" id="email" placeholder="Email Address" required><br><br>
+      <input type="text" id="course" placeholder="Course (e.g. ICT / Electrical)" required><br><br>
+      <input type="text" id="phone" placeholder="Phone Number"><br><br>
+      <button type="submit">Submit Application</button>
+    </form>
+    <p id="statusMessage"></p>
+  </main>
     <script src=".src/main.js"></script>
   </body>
 </html>
