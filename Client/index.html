@@ -3,9 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>rias-college./portal</title>
+  <link rel="stylesheet" href=".src/style.css">
 </head>
 <body>
-  <script src=""></script>
+  <header>
+    <h1>Rias Technical Training College</h1>
+    <p>Juja Road, Nairobi &bull; Online Students Application &amp; Records Portal</p>
+  </header>
+
+  <main class="container">
+    <!-- Section 1: Student Application Form-->
+     <section class="card">
+        <h2>Student Appliction</h2>
+        <form id="studentForm">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g Brian Kimani" required>
+          </div>
+
+          <div class="form-group">
+            <label for="admissionNumber">Admission Number *</label>
+            <input type="text" id="admissionNumber" placeholder="e.g RIAS/2026/001" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="e.g brian@gmail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="course">Select Course *</label>
+            <select id="course" required>
+              <option value="">--Choose a Technical Course--</option>
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>  
+            </select>
+          </div>
+        </form>
+     </section>
+  </main>
+  <script src=".src/script.js"></script>
 </body>
 </html>
