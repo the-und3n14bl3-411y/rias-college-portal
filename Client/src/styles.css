@@ -1,0 +1,515 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172a26;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --green: #123c35;
+  --green-light: #e7f2eb;
+  --muted: #78857f;
+  --border: #e6ebe7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 360px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 87% 1%, rgba(210, 230, 215, 0.37), transparent 30rem),
+    #f5f7f5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 max(6.5vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--green);
+  border-radius: 12px;
+  font: 800 21px "Segoe UI", Arial, sans-serif;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font: 800 13px "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.brand small {
+  margin-top: 2px;
+  color: #8a9690;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #77827d;
+  font-size: 12px;
+}
+
+.logout-link {
+  color: #52635b;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.logout-link:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d7a54a;
+  box-shadow: 0 0 0 3px #fbf3e5;
+}
+
+.status-indicator.is-online {
+  background: #46a579;
+  box-shadow: 0 0 0 3px #e4f3ea;
+}
+
+.page-shell {
+  width: min(1190px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.intro {
+  padding: 49px 0 28px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #658078;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  color: #162b26;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+h1 {
+  margin-bottom: 7px;
+  font-size: clamp(29px, 4vw, 37px);
+  letter-spacing: -0.045em;
+}
+
+.intro-copy {
+  margin-bottom: 0;
+  color: #76827d;
+  font-size: 14px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(285px, 0.82fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.panel {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8ede9;
+  border-radius: 15px;
+  box-shadow: 0 7px 25px rgba(34, 57, 48, 0.035);
+}
+
+.registration-panel {
+  padding: 24px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+
+.heading-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #34745a;
+  background: var(--green-light);
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+form {
+  display: grid;
+  margin-top: 23px;
+}
+
+form label {
+  margin: 0 0 7px;
+  color: #34443e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+form label:not(:first-child) {
+  margin-top: 16px;
+}
+
+form label[for="fullName"] > span,
+form label[for="admissionNumber"] > span,
+form label[for="email"] > span,
+form label[for="course"] > span {
+  color: #b8614c;
+}
+
+form label .optional {
+  color: #98a29d;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  color: #24352f;
+  background: #fff;
+  border: 1px solid #e2e8e3;
+  border-radius: 8px;
+  outline: none;
+  font-size: 12px;
+  transition: border-color 140ms, box-shadow 140ms;
+}
+
+input::placeholder {
+  color: #abb4af;
+}
+
+input:focus {
+  border-color: #5e9279;
+  box-shadow: 0 0 0 3px rgba(66, 131, 98, 0.12);
+}
+
+.primary-button {
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  background: var(--green);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 140ms, transform 140ms;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #1a5147;
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.form-message {
+  margin: 13px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.form-message.success {
+  color: #26714e;
+}
+
+.form-message.error {
+  color: #a74437;
+}
+
+.directory-heading {
+  padding: 24px 24px 17px;
+}
+
+.count-badge {
+  min-width: 32px;
+  height: 29px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  color: #387054;
+  background: var(--green-light);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.search-box {
+  position: relative;
+  display: block;
+  margin-top: 19px;
+}
+
+.search-box input {
+  height: 40px;
+  padding-left: 37px;
+  background: #fbfcfb;
+}
+
+.search-icon {
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  left: 12px;
+  color: #829089;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid #edf0ed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  padding: 12px 15px;
+  color: #87918c;
+  background: #fbfcfb;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 24px;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 24px;
+}
+
+td {
+  padding: 14px 15px;
+  color: #41514b;
+  border-top: 1px solid #f0f2f0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.student-identity strong,
+.student-email {
+  display: block;
+}
+
+.student-identity strong {
+  color: #263a33;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.student-email {
+  margin-top: 4px;
+  color: #8c9892;
+  font-size: 10px;
+}
+
+.student-status {
+  padding: 5px 8px;
+  display: inline-block;
+  color: #357451;
+  background: #eaf5ee;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.table-message {
+  height: 104px;
+  padding: 20px 24px;
+  color: #89958f;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.6;
+}
+
+.directory-footer {
+  min-height: 55px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #edf0ed;
+}
+
+.directory-footer p {
+  margin: 0;
+  color: #849089;
+  font-size: 10px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #65736c;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.page-button {
+  width: 27px;
+  height: 27px;
+  color: #52635b;
+  background: white;
+  border: 1px solid #e4e9e5;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.page-button:disabled {
+  color: #bdc5c0;
+  background: #fafbfa;
+  cursor: default;
+}
+
+footer {
+  padding: 25px 0 32px;
+  color: #99a29d;
+  font-size: 10px;
+  text-align: center;
+}
+
+footer span {
+  padding: 0 5px;
+}
+
+@media (max-width: 800px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-panel {
+    order: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    height: 66px;
+    padding: 0 18px;
+  }
+
+  .brand strong {
+    font-size: 11px;
+  }
+
+  .system-status {
+    max-width: 105px;
+    font-size: 10px;
+  }
+
+  .logout-link {
+    font-size: 10px;
+  }
+
+  .page-shell {
+    width: calc(100% - 32px);
+  }
+
+  .intro {
+    padding-top: 36px;
+  }
+
+  .registration-panel,
+  .directory-heading {
+    padding: 20px;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 20px;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 20px;
+  }
+
+  .directory-footer {
+    padding: 10px 16px;
+  }
+}

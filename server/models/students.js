@@ -6,6 +6,7 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Student full name is required'],
       trim: true,
+      maxlength: 120,
     },
     admissionNumber: {
       type: String,
@@ -13,6 +14,7 @@ const studentSchema = new mongoose.Schema(
       unique: true,
       index: true,
       trim: true,
+      maxlength: 40,
     },
     email: {
       type: String,
@@ -21,15 +23,19 @@ const studentSchema = new mongoose.Schema(
       index: true,
       lowercase: true,
       trim: true,
+      maxlength: 254,
+      match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
     },
     course: {
       type: String,
       required: [true, 'Course name is required'],
       trim: true,
+      maxlength: 120,
     },
     phone: {
       type: String,
       trim: true,
+      maxlength: 30,
     },
     enrollmentStatus: {
       type: String,

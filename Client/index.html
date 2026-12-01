@@ -1,11 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <script src=""></script>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c35">
+    <meta name="description" content="Rias College student registration portal">
+    <title>Rias College | Student Portal</title>
+    <link rel="stylesheet" href="/src/styles.css">
+    <script src="/src/script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Rias College portal home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span><strong>RIAS COLLEGE</strong><small>STUDENT PORTAL</small></span>
+      </a>
+      <div class="system-status">
+        <span id="status-indicator" class="status-indicator" aria-hidden="true"></span>
+        <span id="system-status" role="status">Checking connection…</span>
+      </div>
+      <a class="logout-link" href="/logout">Sign out</a>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">STUDENT SERVICES</p>
+        <h1>Student records</h1>
+        <p class="intro-copy">Register students and manage the college directory.</p>
+      </section>
+
+      <section class="content-grid" aria-label="Student management">
+        <section class="panel registration-panel" aria-labelledby="registration-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">NEW RECORD</p>
+              <h2 id="registration-title">Register a student</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">+</span>
+          </div>
+          <form id="student-form">
+            <label for="fullName">Full name <span aria-hidden="true">*</span></label>
+            <input id="fullName" name="fullName" autocomplete="name" required maxlength="120" placeholder="e.g. Ama Mensah">
+
+            <label for="admissionNumber">Admission number <span aria-hidden="true">*</span></label>
+            <input id="admissionNumber" name="admissionNumber" required maxlength="40" placeholder="e.g. RIAS-2026-001">
+
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="student@example.com">
+
+            <label for="course">Course <span aria-hidden="true">*</span></label>
+            <input id="course" name="course" required maxlength="120" placeholder="e.g. Business Administration">
+
+            <label for="phone">Phone number <span class="optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+233 20 000 0000">
+
+            <p id="form-message" class="form-message" role="alert" hidden></p>
+            <button id="submit-button" class="primary-button" type="submit">
+              <span>Register student</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel directory-panel" aria-labelledby="directory-title">
+          <div class="directory-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">COLLEGE DIRECTORY</p>
+                <h2 id="directory-title">Registered students</h2>
+              </div>
+              <span id="student-count" class="count-badge">—</span>
+            </div>
+            <label class="search-box" for="student-search">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="student-search" type="search" placeholder="Search name or admission number" autocomplete="off">
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Admission no.</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="student-list">
+                <tr><td class="table-message" colspan="4">Loading student records…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="directory-footer">
+            <p id="directory-summary" aria-live="polite"></p>
+            <nav class="pagination" aria-label="Student directory pages">
+              <button id="previous-page" class="page-button" type="button" aria-label="Previous page" disabled>←</button>
+              <span id="page-number">Page 1</span>
+              <button id="next-page" class="page-button" type="button" aria-label="Next page" disabled>→</button>
+            </nav>
+          </div>
+        </section>
+      </section>
+      <footer>Rias College <span aria-hidden="true">·</span> Student records portal</footer>
+    </main>
+  </body>
 </html>
