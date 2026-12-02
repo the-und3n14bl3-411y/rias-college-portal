@@ -43,6 +43,27 @@ studentForm.addEventListener('submit', async (e) =>{
   statusMessage.textContent = 'Submitting application...';
 
   const payload = {
-    fullname:document.getElementById('');
-  }
+    fullName: document.getElementById('fullName'), value.trim();
+    admissinonNumder: document.getElementById('admissionNumder'), value.trim();
+    email: document.getElementById('email'), value.trim();
+    course: document.getElementById('course'), value.trim();
+    phone: document.getElementById('phone'), value.trim();
+  };
+                             try{
+                               const response = await fetch(API_URL, {
+                                 method: 'POST',
+                                 headers: {'content-Type' : 'application/json'},
+                                 body: JSON.stringify(payload),
+                               });
+
+                               const result = await response.json();
+
+                               if (response.ok) {
+                                 statusMessage.textContent = 'Appliction saved for ${result.fullName} (${result.admissionNumber})';
+                                 studentForm.rest();
+                                 loadStudents(); // Refresh the table immediately
+                               }else {
+                                 statusMessage.textContent = 'Error: ${result}'
+                               }
+                             }
 })
