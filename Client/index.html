@@ -44,6 +44,42 @@
             </select>
           </div>
         </form>
+
+        <div class="form-group">
+              <label for="Phone">Phone Number </label>
+            <input type="tel" id="phone" placeholder="e.g 0712345678" required>
+            </div>
+            
+            <button type="submit" id="submitBtn">Submit Application</button>
+        </form>
+        <P id="statusMessage" role="alert"></P>
+     </section>
+     
+     <!-- Section 2: Registered Students Directory -->
+     <section class="card">
+         <div class="directory-header">
+             <h2>Registered Students</h2>
+             <input type="text" id="searchinput" placeholder="Search by name or admission no...">
+         </div>
+         
+         <div class="table-wrapper">
+             <table>
+                 <thead>
+                     <tr>
+                         <th>Admission No</th>
+                         <th>Full Name</th>
+                         <th>Course</th>
+                         <th>Email</th>
+                         <th>Status</th>
+                     </tr>
+                 </thead>
+                 <tbody id="studentsTableBody">
+                    <tr>
+                        <td colspan="6">Loading student records...</td>
+                    </tr>
+                 </tbody>
+             </table>
+         </div>
      </section>
   </main>
   <script src=".src/script.js"></script>
