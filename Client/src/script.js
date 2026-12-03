@@ -64,6 +64,15 @@ studentForm.addEventListener('submit', async (e) =>{
                                  loadStudents(); // Refresh the table immediately
                                }else {
                                  statusMessage.textContent = 'Error: ${result}'
-                               }
-                             }
-})
+                               } catch (error) {
+                                  statusMessage.textContent = 'Network error: Could not reach the backend server.';
+                                }
+                              });
+
+// 3. Live search filter
+searchInput.addEventListener('input', (e) => {
+  loadStudents(e.target.value.trim());
+});
+
+// Load students as soon as the page opens
+loadStudents();
