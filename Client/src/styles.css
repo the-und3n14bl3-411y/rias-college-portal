@@ -2,18 +2,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: sans-serif;
+  font-family: ;
 }
 
 body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: linear-gradient(135deg, #191d23, #57707a);
 }
-
-header {
-  background-color: #c5bac4;
-}
-
-

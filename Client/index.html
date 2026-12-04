@@ -4,18 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>rias-college./portal</title>
-  <link rel="stylesheet" href=".src/style.css">
+  <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
   <header>
-    <h1>Rias Technical Training College</h1>
-    <p>Juja Road, Nairobi &bull; Online Students Application &amp; Records Portal</p>
+    <div class="wrapper">
+      <h1>Rias Technical Training College</h1>
+      <p>Juja Road, Nairobi &bull; Online Students Application &amp; Records Portal</p>
+    </div>
+    <nav>
+      <button id="showDashboardBtn" class="nav-btn active">Student Dashboard</button>
+      <button id="showAdminPanel" class="nav-btn">Admin Panel</button>
+    </nav>
   </header>
 
   <main class="container">
-    <!-- Section 1: Student Application Form-->
-     <section class="card">
-        <h2>Student Appliction</h2>
+    <!-- Section 1: Student Application Dashboard (Default view) -->
+     <section class="dashboardView">
+      <div class="dashboard-banner"> 
+        <div>
+          <h2>2026/2027 Intake Application</h2>
+          <p class="subtitle">Complete your details below to register for a technical or business course.</p>
+        </div>
+        <span class="badge-open">Admission Open</span>
+      </div>
+
         <form id="studentForm">
           <div class="form-group">
             <label for="fullName">Full Name *</label>
@@ -36,10 +49,11 @@
             <label for="course">Select Course *</label>
             <select id="course" required>
               <option value="">--Choose a Technical Course--</option>
-              <option value="module 1">Module 1</option>
-              <option value="module 2">Module 2</option>
-              <option value="business course">Business Course</option>
-              <option value="other course">Other Course</option>  
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>
+              <option value=""></option>  
             </select>
           </div>
         </form>
@@ -54,33 +68,34 @@
         <P id="statusMessage" role="alert"></P>
      </section>
      
-     <!-- Section 2: Registered Students Directory -->
-     <section class="card">
-         <div class="directory-header">
-             <h2>Registered Students</h2>
-             <input type="text" id="searchinput" placeholder="Search by name or admission no...">
-         </div>
-         
-         <div class="table-wrapper">
-             <table>
-                 <thead>
-                     <tr>
-                         <th>Admission No</th>
-                         <th>Full Name</th>
-                         <th>Course</th>
-                         <th>Email</th>
-                         <th>Status</th>
-                     </tr>
-                 </thead>
-                 <tbody id="studentsTableBody">
-                    <tr>
-                        <td colspan="6">Loading student records...</td>
-                    </tr>
-                 </tbody>
-             </table>
-         </div>
+     <!-- Section 2: Admin Panel (Hidden until clicked) -->
+     <section id="adminView"  class="hidden">
+      <!-- Admin Login Gate -->>
+         <div id="adminLoginBox" class="card login-box">
+          <h2>Staff &amp; Admin Access </h2>
+          <p class="subtitle">Enter the adminsitrator passcode to manage student application. </p>
+         <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminPasscode">Admin Passcode</label>
+              <input type="password" id="adminPasscode"  placeholder="Enter passcode" required>
+            </div>
+            <button type="submit" class="btn-primary">Unlock Admin Panel</button>
+         </form>
+         <p id="loginError" class="error-text"></p>
+        </div>
+
+        <!-- Unlocked Admin Panel -->
+        <div id="adminControls" class="hidden">
+          <!-- Quick Metrics -->
+           <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stats-label">Total Applications</span>
+              <strong id="totalCount" class="stat-value">0</strong>
+            </div>
+           </div>
+        </div>
      </section>
   </main>
-  <script src=".src/script.js"></script>
+  <script src="src/script.js"></script>
 </body>
 </html>
