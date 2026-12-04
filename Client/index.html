@@ -92,7 +92,42 @@
               <span class="stats-label">Total Applications</span>
               <strong id="totalCount" class="stat-value">0</strong>
             </div>
-           </div>
+            <div class="stat-card">
+              <span class="stats-label">Active Students</span>
+              <strong id="activeCount" class="stat-value">0</strong>
+            </div>
+        </div>
+
+        <!-- Management Table -->
+         <div class="card">
+          <div class="directory-header">
+            <h2>Manage Student Records</h2>
+            <div class="adminAction">
+              <input type="text" id="adminFilterInput" placeholder="Filter by name, admission number or course">
+              <button id="logoutAdminPanel" class="btn-secondary">Lock Panel</button>
+            </div>
+          </div>
+
+          <div id="table-wrapper">
+            <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Admission Number</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr>
+                <td colspan="6" class="no-records">Loading student records...</td>
+              </tr> 
+            </tbody>
+          </table>
+          </div>
+         </div> 
         </div>
      </section>
   </main>
