@@ -64,4 +64,38 @@ router.get('/', async (req, res) => {
   }
 });
 
+// @route   PUT /api/students/:id
+// @desc    Update student enrollment status
+router.put('/:id', async (req, res) => {
+  try {
+    const updatedStudent = await Student.findByIdAndUpdate(
+      req.params.id,
+      { enrollmentStatus: req.body.enrollmentStatus },
+      { new: true }
+    );
+    if (!updatedStudent) {
+      return res.status(404).json({ message: 'Student not found' });
+    }
+    res.json(updatedStudent);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// @route   DELETE /api/students/:id
+// @desc    Delete a student record
+router.delete('/:id', async (req, res) => {
+  try {
+    const deleted = await Student.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ message: 'Student not found' });
+    }
+    res.json({ message: 'Student record deleted' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+
 module.exports = router;
+
