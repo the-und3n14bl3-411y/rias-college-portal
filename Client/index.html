@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>rias-college./portal</title>
-  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="styles.css">
 
 </head>
 <body>
@@ -25,9 +25,9 @@
      <section class="class couresView">
       <div class="class course-banner">
         <div>
-          <div class="couresCard-1">
+          <div id="courseCard" class="courseCard-1">
             <h2>Courses offered</h2>
-            <div>
+            <div class="courseCard-header">
               <h3>Module 1</h3>
             </div>
             <ol>
@@ -42,8 +42,8 @@
               <li>Cloud Computing Fundamentals</li>
             </ol>
           </div>
-          <div class="courseCard-2">
-            <div>
+          <div id="courseCard" class="courseCard-2">
+            <div class="courseCard-header">
               <h3>Module 2</h3>
             </div>
               <ol>
@@ -56,8 +56,8 @@
                 <li>Prompt Engineering in AI</li>
               </ol>
           </div>
-          <div class="courseCard-3">
-            <div>
+          <div id="courseCard" class="courseCard-3">
+            <div class="courseCard-header">
               <h3>Module 3</h3>
             </div>
             <h4>[Hardware &amp; software]</h4>
@@ -104,11 +104,12 @@
             <label for="course">Select Course *</label>
             <select id="course" required>
               <option value="">--Choose a Technical Course--</option>
-              <option value=""></option>
-              <option value=""></option>
-              <option value=""></option>
-              <option value=""></option>
-              <option value=""></option>  
+              <option value="module1">Module 1</option>
+              <option value="module2">Module 2</option>
+              <option value="module3">Module 3</option>
+              <option value="programming">Programming</option>
+              <option value="graphics-design">Graphics Design</option>
+              <option value="web-design">Web Design</option>
             </select>
           </div>
         </form>
@@ -120,13 +121,14 @@
             
             <button type="submit" id="submitBtn">Submit Application</button>
         </form>
+
         <P id="statusMessage" role="alert"></P>
+
      </section>
-     
-<<<<<<< HEAD
+    
      <!-- Section 3: Admin Panel (Hidden until clicked) -->
      <section id="adminView"  class="hidden">
-      <!-- Admin Login Gate -->>
+      <!-- Admin Login Gate -->
          <div id="adminLoginBox" class="card login-box">
           <h2>Staff &amp; Admin Access </h2>
           <p class="subtitle">Enter the adminsitrator passcode to manage student application. </p>
@@ -151,7 +153,7 @@
             </div>
            </div>
         </div>
-=======
+
      <!-- Section 2: Admin Panel (Hidden until clicked) -->
      <section id="adminView"  class="hidden">
       <!-- Admin Login Gate -->>
@@ -165,7 +167,9 @@
             </div>
             <button type="submit" class="btn-primary">Unlock Admin Panel</button>
          </form>
+
          <p id="loginError" class="error-text"></p>
+
         </div>
 
         <!-- Unlocked Admin Panel -->
@@ -216,6 +220,6 @@
      </section>
   </main>
 
-  <script src="src/script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
