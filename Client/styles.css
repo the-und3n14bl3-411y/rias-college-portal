@@ -13,6 +13,10 @@
   --shadow: 0 4px 12px rgba(38, 34, 35, 0.08);
 }
 
+scroll-behavior {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: var(--bg-page);
@@ -20,6 +24,11 @@ body {
   margin: 0;
   padding: 0;
   line-height: 1.6;
+}
+
+p {
+  margin: 0 0 1rem 0;
+  color: var(--text-muted);
 }
 
 section, header, footer, main {
@@ -33,6 +42,54 @@ header {
   color: #ffffff;
   padding: 1rem 0;
 }
+
+header h6 {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.courseCard {
+  background: #262223;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  border-top: 4px solid var(--accent);
+}
+
+.courseCard-header h3 {
+  background: var(--accent);
+  color: #262223;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.courseCard-header h4 {
+  color: #e5e7eb;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.courseCard ol {
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  color: #f3f4f6;
+}
+
+.courseCard li {
+  margin-bottom: 0.35rem;
+}
+
 
 button, input, select, textarea {
   font-family: inherit;
@@ -58,6 +115,14 @@ h1, h2, h3, h4, h5 {
   margin-top: 0;
 }
 
+.courseCard-1, .courseCard-2, .courseCard-3 {
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
 h6 {
   color: var(--text-muted);
   margin-top: 0;
@@ -65,6 +130,22 @@ h6 {
 
 div, section, footer, main {
   box-sizing: border-box;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--bg-card);
+  padding: 1.5rem;
+  color: var(--text-main);
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
   color: var(--text-main);
   background: var(--bg-card);
 }
