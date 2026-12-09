@@ -2,13 +2,12 @@ const express = require('express');
 const router = express.Router();
 const Student = require('../models/students');
 
-// @route   POST /api/students
-// @desc    Register a new student
+const ALLOWED_STATUSES = ['Active', 'Graduated', 'Deferred', 'Suspended'];
+
 router.post('/', async (req, res) => {
   try {
     const { fullName, admissionNumber, email, course, phone } = req.body;
 
-    // Check if student already exists
     const existingStudent = await Student.findOne({
       $or: [{ admissionNumber }, { email }],
     });
@@ -30,12 +29,10 @@ router.post('/', async (req, res) => {
   }
 });
 
-// @route   GET /api/students
-// @desc    Get students (supports pagination & search by admissionNumber or name)
 router.get('/', async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 20;
+    const page = parseInt(req.query.page, 10) || 1;
+    const limit = parseInt(req.query.limit, 10) || 20;
     const skip = (page - 1) * limit;
 
     const query = {};
@@ -43,6 +40,7 @@ router.get('/', async (req, res) => {
       query.$or = [
         { fullName: { $regex: req.query.search, $options: 'i' } },
         { admissionNumber: { $regex: req.query.search, $options: 'i' } },
+        { course: { $regex: req.query.search, $options: 'i' } },
       ];
     }
 
@@ -53,24 +51,22 @@ router.get('/', async (req, res) => {
 
     const total = await Student.countDocuments(query);
 
-    res.json({
-      students,
-      total,
-      page,
-      pages: Math.ceil(total / limit),
-    });
+    res.json({ students, total, page, pages: Math.ceil(total / limit) });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
 
-// @route   PUT /api/students/:id
-// @desc    Update student enrollment status
 router.put('/:id', async (req, res) => {
   try {
+    const { enrollmentStatus } = req.body;
+    if (!ALLOWED_STATUSES.includes(enrollmentStatus)) {
+      return res.status(400).json({ message: 'Invalid enrollment status' });
+    }
+
     const updatedStudent = await Student.findByIdAndUpdate(
       req.params.id,
-      { enrollmentStatus: req.body.enrollmentStatus },
+      { enrollmentStatus },
       { new: true }
     );
     if (!updatedStudent) {
@@ -82,8 +78,6 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// @route   DELETE /api/students/:id
-// @desc    Delete a student record
 router.delete('/:id', async (req, res) => {
   try {
     const deleted = await Student.findByIdAndDelete(req.params.id);
@@ -96,6 +90,4 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-
 module.exports = router;
-
