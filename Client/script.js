@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api/students';
+const API_URL = 'https://onrender.com';
 const ADMIN_PASSCODE = 'rias2026';
 
 function escapeHtml(value) {
