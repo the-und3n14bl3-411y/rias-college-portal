@@ -1,6 +1,10 @@
 console.log('script.js loaded');
 
-const API_URL = 'https://rias-college-portal.onrender.com';
+const API_URL =
+  location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+    ? 'http://localhost:5000/api/students'
+    : 'https://rias-college-portal.onrender.com';
+
 const ADMIN_PASSCODE = 'rias_admin_2024';
 
 function escapeHtml(value) {
