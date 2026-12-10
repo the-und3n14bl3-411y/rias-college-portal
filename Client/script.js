@@ -1,3 +1,5 @@
+console.log('script.js loaded');
+
 const API_URL = 'https://onrender.com';
 const ADMIN_PASSCODE = 'rias2026';
 
