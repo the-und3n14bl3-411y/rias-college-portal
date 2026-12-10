@@ -1,6 +1,6 @@
 console.log('script.js loaded');
 
-const API_URL = 'https://onrender.com';
+const API_URL = 'https://rias-college-portal.onrender.com';
 const ADMIN_PASSCODE = 'rias_admin_2024';
 
 function escapeHtml(value) {
