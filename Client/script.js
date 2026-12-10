@@ -1,7 +1,7 @@
 console.log('script.js loaded');
 
 const API_URL = 'https://onrender.com';
-const ADMIN_PASSCODE = 'rias2026';
+const ADMIN_PASSCODE = 'rias_admin_2024';
 
 function escapeHtml(value) {
   return String(value ?? '')

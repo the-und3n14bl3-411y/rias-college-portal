@@ -21,10 +21,11 @@
   </header>
 
   <main class="container">
+    <div id="dashboardView">
     <!-- Section 1: Student Course View (Default View)-->
-     <section class="class couresView">
-      <div id="dashboardView">
-        <div class="class course-banner">
+     <section class="couresView">
+      
+        <div class="course-banner">
           <div>
             <div id="courseCard" class="courseCard-1">
               <h2>Courses offered</h2>
@@ -74,91 +75,57 @@
             </div>
           </div>
         </div>
-      </div>
      </section>
     <!-- Section 2: Student Application Dashboard (Default view) -->
-     <section class="dashboardView">
-      <div class="dashboard-banner"> 
-        <div>
-          <h2>2026/2027 Intake Application</h2>
-          <p class="subtitle">Complete your details below to register for a technical or business course.</p>
+     <section id="dashboardView">
+      
+        <div class="dashboard-banner"> 
+          <div>
+            <h2>2026/2027 Intake Application</h2>
+            <p class="subtitle">Complete your details below to register for a technical or business course.</p>
+          </div>
+          <span class="badge-open">Admission Open</span>
         </div>
-        <span class="badge-open">Admission Open</span>
-      </div>
 
-        <form id="studentForm">
-          <div class="form-group">
-            <label for="fullName">Full Name *</label>
-            <input type="text" id="fullName" placeholder="e.g Brian Kimani" required>
-          </div>
-
-          <div class="form-group">
-            <label for="admissionNumber">Admission Number *</label>
-            <input type="text" id="admissionNumber" placeholder="e.g RIAS/2026/001" required>
-          </div>
-
-          <div class="form-group">
-            <label for="email">Email Address *</label>
-            <input type="email" id="email" placeholder="e.g brian@gmail.com" required>
-          </div>
-
-          <div class="form-group">
-            <label for="course">Select Course *</label>
-            <select id="course" required>
-              <option value="">--Choose a Technical Course--</option>
-              <option value="module1">Module 1</option>
-              <option value="module2">Module 2</option>
-              <option value="module3">Module 3</option>
-              <option value="programming">Programming</option>
-              <option value="graphics-design">Graphics Design</option>
-              <option value="web-design">Web Design</option>
-            </select>
-          </div>
-        </form>
-
-        <div class="form-group">
-              <label for="Phone">Phone Number </label>
-            <input type="tel" id="phone" placeholder="e.g 0712 345 678" required>
+          <form id="studentForm">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="e.g Brian Kimani" required>
             </div>
-            
-            <button type="submit" id="submitBtn">Submit Application</button>
-        </form>
 
-        <P id="statusMessage" role="alert"></P>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="e.g brian@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="course">Select Course *</label>
+              <select id="course" required>
+                <option value="">--Choose a Technical Course--</option>
+                <option value="module1">Module 1</option>
+                <option value="module2">Module 2</option>
+                <option value="module3">Module 3</option>
+                <option value="programming">Programming</option>
+                <option value="graphics-design">Graphics Design</option>
+                <option value="web-design">Web Design</option>
+              </select>
+            </div>
+
+          <div class="form-group">
+                <label for="Phone">Phone Number </label>
+              <input type="tel" id="phone" placeholder="e.g 0712 345 678" required>
+          </div>
+              
+              <button type="submit" id="submitBtn">Submit Application</button>
+          </form>
+          <P id="statusMessage" role="alert"></P>
 
      </section>
-    
+    </div>
+
      <!-- Section 3: Admin Panel (Hidden until clicked) -->
      <section id="adminView"  class="hidden">
       <!-- Admin Login Gate -->
-         <div id="adminLoginBox" class="card login-box">
-          <h2>Staff &amp; Admin Access </h2>
-          <p class="subtitle">Enter the adminsitrator passcode to manage student application. </p>
-         <form id="adminLoginForm">
-            <div class="form-group">
-              <label for="adminPasscode">Admin Passcode</label>
-              <input type="password" id="adminPasscode"  placeholder="Enter passcode" required>
-            </div>
-            <button type="submit" class="btn-primary">Unlock Admin Panel</button>
-         </form>
-         <p id="loginError" class="error-text"></p>
-        </div>
-
-        <!-- Unlocked Admin Panel -->
-        <div id="adminControls" class="hidden">
-          <!-- Quick Metrics -->
-           <div class="stats-grid">
-            <div class="stat-card">
-              <span class="stats-label">
-                
-              </span>
-            </div>
-           </div>
-        </div>
-
-     <!-- Section 2: Admin Panel (Hidden until clicked) -->
-     <section id="adminView"  class="hidden">
-      <!-- Admin Login Gate -->>
          <div id="adminLoginCard" class="card login-box">
           <h2>Staff &amp; Admin Access </h2>
           <p class="subtitle">Enter the adminsitrator passcode to manage student application. </p>
