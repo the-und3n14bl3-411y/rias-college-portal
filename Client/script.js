@@ -6,7 +6,7 @@ const route = '/api/students';
 const API_URL = 'https://' + subdomain + '.' + domain + route;
 
 
-const ADMIN_PASSCODE = 'rias_admin_2024';
+const ADMIN_PASSCODE = 'Rias@2026';
 
 function escapeHtml(value) {
   return String(value ?? '')
