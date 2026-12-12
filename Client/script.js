@@ -139,7 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const status = student.enrollmentStatus || 'Active';
         const row = document.createElement('tr');
         row.innerHTML = `
-          <td><strong>${escapeHtml(student.admissionNumber)}</strong></td>
           <td>${escapeHtml(student.fullName)}</td>
           <td>${escapeHtml(student.course)}</td>
           <td>${escapeHtml(student.email)}<br><small>${escapeHtml(student.phone || '')}</small></td>
@@ -200,6 +199,14 @@ document.addEventListener('DOMContentLoaded', () => {
       adminTableBody.innerHTML = '<tr><td colspan="6">Error loading admin records.</td></tr>';
     }
   }
+
+  const payload = {
+  fullName: document.getElementById('fullName').value.trim(),
+  email: document.getElementById('email').value.trim(),
+  course: document.getElementById('course').value,
+  phone: document.getElementById('phone').value.trim(),
+};
+
 
   adminFilterInput.addEventListener('input', (e) => {
     loadAdminRecords(e.target.value.trim());
