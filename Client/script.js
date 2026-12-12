@@ -178,6 +178,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const response = await fetch(API_URL, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    fullName: document.getElementById('fullName').value.trim(),
+    admissionNumber: document.getElementById('admissionNumber').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    course: document.getElementById('course').value,
+    phone: document.getElementById('phone').value.trim(),
+  }),
+});
+
+const result = await response.json();
+
+if (response.ok) {
+  statusMessage.textContent = `Application submitted! Reference: ${result.admissionNumber}`;
+  studentForm.reset();
+} else {
+  statusMessage.textContent = `Error: ${result.message}`;
+}
+
   adminFilterInput.addEventListener('input', (e) => {
     loadAdminRecords(e.target.value.trim());
   });
