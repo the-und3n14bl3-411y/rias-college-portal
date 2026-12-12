@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const studentForm = document.getElementById('studentForm');
   const statusMessage = document.getElementById('statusMessage');
+  const submitButton = document.getElementById('submitBtn');
 
   const adminLoginCard = document.getElementById('adminLoginCard');
   const adminLoginForm = document.getElementById('adminLoginForm');
@@ -80,31 +81,38 @@ document.addEventListener('DOMContentLoaded', () => {
   studentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     statusMessage.textContent = 'Submitting application...';
-
-    const payload = {
-      fullName: document.getElementById('fullName').value.trim(),
-      email: document.getElementById('email').value.trim(),
-      course: document.getElementById('course').value,
-      phone: document.getElementById('phone').value.trim(),
-    };
+    submitButton.disabled = true;
 
     try {
+      const payload = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        course: document.getElementById('course').value,
+        phone: document.getElementById('phone').value.trim(),
+      };
+
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
-      if (response.ok) {
-        statusMessage.textContent = `Application submitted! Your admission number is ${result.admissionNumber}.`;
-        studentForm.reset();
-      } else {
-        statusMessage.textContent = `Error: ${result.message}`;
+      if (!response.ok) {
+        throw new Error(result.message || `Application failed (server returned ${response.status}).`);
       }
-    } catch {
-      statusMessage.textContent = 'Could not reach server. Make sure node server.js is running.';
+
+      if (!result.admissionNumber) {
+        throw new Error('The server did not return an admission number. Please contact admissions.');
+      }
+
+      statusMessage.textContent = `Application submitted! Your admission number is ${result.admissionNumber}.`;
+      studentForm.reset();
+    } catch (error) {
+      statusMessage.textContent = `Error: ${error.message}`;
+    } finally {
+      submitButton.disabled = false;
     }
   });
 

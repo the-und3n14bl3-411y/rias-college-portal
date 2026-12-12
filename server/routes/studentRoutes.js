@@ -118,7 +118,7 @@ router.post('/', async (req, res) => {
     const student = await Student.create({
       fullName,
       admissionNumber,
-      email,
+      email: normalizedEmail,
       course,
       phone,
     });
