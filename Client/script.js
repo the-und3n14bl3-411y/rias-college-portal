@@ -113,13 +113,19 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const url = filter ? `${API_URL}?search=${encodeURIComponent(filter)}` : API_URL;
       const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Server returned ${response.status}`);
+      }
       const data = await response.json();
       const students = data.students || [];
 
       document.getElementById('totalCount').textContent = data.total || 0;
       const active = students.filter((s) => s.enrollmentStatus === 'Active').length;
       document.getElementById('activeCount').textContent = active;
-      document.getElementById('otherCount').textContent = students.length - active;
+      const otherCount = document.getElementById('otherCount');
+      if (otherCount) {
+        otherCount.textContent = students.length - active;
+      }
 
       adminTableBody.innerHTML = '';
 
@@ -154,22 +160,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.querySelectorAll('.status-select').forEach((select) => {
         select.addEventListener('change', async (e) => {
-          await fetch(`${API_URL}/${encodeURIComponent(e.target.dataset.id)}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ enrollmentStatus: e.target.value }),
-          });
-          loadAdminRecords(adminFilterInput.value.trim());
+          try {
+            const response = await fetch(`${API_URL}/${encodeURIComponent(e.target.dataset.id)}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ enrollmentStatus: e.target.value }),
+            });
+            if (!response.ok) {
+              const result = await response.json().catch(() => ({}));
+              throw new Error(result.message || 'Could not update student status.');
+            }
+            loadAdminRecords(adminFilterInput.value.trim());
+          } catch (error) {
+            alert(error.message);
+            loadAdminRecords(adminFilterInput.value.trim());
+          }
         });
       });
 
       document.querySelectorAll('.btn-delete').forEach((btn) => {
         btn.addEventListener('click', async (e) => {
           if (confirm('Remove this student record permanently?')) {
-            await fetch(`${API_URL}/${encodeURIComponent(e.target.dataset.id)}`, {
-              method: 'DELETE',
-            });
-            loadAdminRecords(adminFilterInput.value.trim());
+            try {
+              const response = await fetch(`${API_URL}/${encodeURIComponent(e.target.dataset.id)}`, {
+                method: 'DELETE',
+              });
+              if (!response.ok) {
+                const result = await response.json().catch(() => ({}));
+                throw new Error(result.message || 'Could not delete student record.');
+              }
+              loadAdminRecords(adminFilterInput.value.trim());
+            } catch (error) {
+              alert(error.message);
+            }
           }
         });
       });
@@ -177,27 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
       adminTableBody.innerHTML = '<tr><td colspan="6">Error loading admin records.</td></tr>';
     }
   }
-
-  const response = await fetch(API_URL, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    fullName: document.getElementById('fullName').value.trim(),
-    admissionNumber: document.getElementById('admissionNumber').value.trim(),
-    email: document.getElementById('email').value.trim(),
-    course: document.getElementById('course').value,
-    phone: document.getElementById('phone').value.trim(),
-  }),
-});
-
-const result = await response.json();
-
-if (response.ok) {
-  statusMessage.textContent = `Application submitted! Reference: ${result.admissionNumber}`;
-  studentForm.reset();
-} else {
-  statusMessage.textContent = `Error: ${result.message}`;
-}
 
   adminFilterInput.addEventListener('input', (e) => {
     loadAdminRecords(e.target.value.trim());
