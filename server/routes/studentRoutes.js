@@ -90,4 +90,56 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// Helper: Generate next sequential admission number (e.g. RIAS/2026/003)
+async function generateNextAdmissionNumber() {
+  const currentYear = new Date().getFullYear();
+  const prefix = `RIAS/${currentYear}/`;
+
+  // Find the latest student with this year's prefix, sorted descending
+  const latestStudent = await Student.findOne({
+    admissionNumber: { $regex: `^${prefix}` },
+  }).sort({ admissionNumber: -1 });
+
+  let nextSequence = 1;
+  if (latestStudent && latestStudent.admissionNumber) {
+    const parts = latestStudent.admissionNumber.split('/');
+    const lastNumber = parseInt(parts[2], 10);
+    if (!isNaN(lastNumber)) {
+      nextSequence = lastNumber + 1;
+    }
+  }
+
+  return `${prefix}${String(nextSequence).padStart(3, '0')}`;
+}
+
+// @route   POST /api/students
+// @desc    Register a new student with an auto-allocated admission number
+router.post('/', async (req, res) => {
+  try {
+    const { fullName, email, course, phone } = req.body;
+
+    // Check if email is already registered
+    const existingStudent = await Student.findOne({ email });
+    if (existingStudent) {
+      return res.status(400).json({
+        message: `This email is already registered under admission number ${existingStudent.admissionNumber}`,
+      });
+    }
+
+    const admissionNumber = await generateNextAdmissionNumber();
+
+    const student = await Student.create({
+      fullName,
+      admissionNumber,
+      email,
+      course,
+      phone,
+    });
+
+    res.status(201).json(student);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 module.exports = router;
