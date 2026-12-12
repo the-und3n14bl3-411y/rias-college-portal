@@ -1,33 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Student = require('../models/students');
+const AdmissionCounter = require('../models/admissionCounter');
 
 const ALLOWED_STATUSES = ['Active', 'Graduated', 'Deferred', 'Suspended'];
-
-router.post('/', async (req, res) => {
-  try {
-    const { fullName, admissionNumber, email, course, phone } = req.body;
-
-    const existingStudent = await Student.findOne({
-      $or: [{ admissionNumber }, { email }],
-    });
-    if (existingStudent) {
-      return res.status(400).json({ message: 'Student with this admission number or email already exists' });
-    }
-
-    const student = await Student.create({
-      fullName,
-      admissionNumber,
-      email,
-      course,
-      phone,
-    });
-
-    res.status(201).json(student);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
 
 router.get('/', async (req, res) => {
   try {
@@ -90,26 +66,37 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-// Helper: Generate next sequential admission number (e.g. RIAS/2026/003)
+// Allocate numbers through a database counter so simultaneous applications get unique numbers.
 async function generateNextAdmissionNumber() {
   const currentYear = new Date().getFullYear();
   const prefix = `RIAS/${currentYear}/`;
+  let counter = await AdmissionCounter.findById(currentYear);
 
-  // Find the latest student with this year's prefix, sorted descending
-  const latestStudent = await Student.findOne({
-    admissionNumber: { $regex: `^${prefix}` },
-  }).sort({ admissionNumber: -1 });
+  if (!counter) {
+    const existingStudents = await Student.find({
+      admissionNumber: { $regex: `^${prefix}` },
+    }).select('admissionNumber').lean();
+    const highestSequence = existingStudents.reduce((highest, student) => {
+      const match = student.admissionNumber.match(/^RIAS\/\d{4}\/(\d+)$/);
+      return match ? Math.max(highest, Number(match[1])) : highest;
+    }, 0);
 
-  let nextSequence = 1;
-  if (latestStudent && latestStudent.admissionNumber) {
-    const parts = latestStudent.admissionNumber.split('/');
-    const lastNumber = parseInt(parts[2], 10);
-    if (!isNaN(lastNumber)) {
-      nextSequence = lastNumber + 1;
+    try {
+      await AdmissionCounter.create({ _id: currentYear, sequence: highestSequence });
+    } catch (error) {
+      if (error.code !== 11000) {
+        throw error;
+      }
     }
   }
 
-  return `${prefix}${String(nextSequence).padStart(3, '0')}`;
+  const updatedCounter = await AdmissionCounter.findByIdAndUpdate(
+    currentYear,
+    { $inc: { sequence: 1 } },
+    { new: true }
+  );
+
+  return `${prefix}${String(updatedCounter.sequence).padStart(3, '0')}`;
 }
 
 // @route   POST /api/students
@@ -117,9 +104,9 @@ async function generateNextAdmissionNumber() {
 router.post('/', async (req, res) => {
   try {
     const { fullName, email, course, phone } = req.body;
+    const normalizedEmail = email?.trim().toLowerCase();
 
-    // Check if email is already registered
-    const existingStudent = await Student.findOne({ email });
+    const existingStudent = await Student.findOne({ email: normalizedEmail });
     if (existingStudent) {
       return res.status(400).json({
         message: `This email is already registered under admission number ${existingStudent.admissionNumber}`,
@@ -138,6 +125,9 @@ router.post('/', async (req, res) => {
 
     res.status(201).json(student);
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ message: 'A student with this email is already registered' });
+    }
     res.status(500).json({ message: error.message });
   }
 });
